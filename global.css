@@ -355,7 +355,7 @@ footer p { margin: 0; }
 .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
 .contact-card { min-height: 260px; display: flex; flex-direction: column; padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; }
 .contact-card small { color: var(--accent); font-family: 'DM Mono', monospace; text-transform: uppercase; }
-.contact-card h2 { margin: auto 0 12px; font-size: clamp(1.6rem, 3vw, 2.6rem); }
+.contact-card h2 { overflow-wrap: anywhere; margin: auto 0 12px; font-size: clamp(1.6rem, 3vw, 2.6rem); }
 .contact-card p { margin: 0; color: var(--muted); }
 .contact-card:hover { border-color: var(--accent); }
 .contact-card:first-child { grid-column: 1 / -1; }
@@ -414,4 +414,36 @@ circle, path { transition: opacity .2s ease, transform .2s ease; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+.cv-contact .download, .cv-entry h3 a { text-decoration: underline; text-underline-offset: .2em; }
+.cv-contact .download { font-weight: 800; }
+
+@page { size: letter; margin: .47in .55in; }
+@media print {
+  .cv .archive { break-before: page; }
+  .cv-entry { break-inside: avoid; }
+  .cv-entry code { font: inherit; }
+  .cv section:last-child .cv-content { gap: 3pt; }
+  .cv section:last-child h3 { margin-right: 5pt; display: inline; font-size: 10pt; }
+  .cv section:last-child p { display: inline; }
+  body { background: white; color: #142329; font: 10pt/1.33 Arial, sans-serif; }
+  .site-header, .cv .download, .cv .eyebrow, .cv .inline-project-link { display: none; }
+  .cv { width: 100%; padding: 0; }
+  .cv-header { grid-template-columns: 1fr auto; padding: 0 0 5pt; border: none; }
+  .cv h1 { font-size: 27pt; margin: 0 0 5pt; }
+  .cv .summary, .cv-entry p, .cv-entry li, .skill-group p { color: #24343b; font-size: 10pt; margin: 0; }
+  .cv-contact { text-align: right; font-size: 9pt; gap: 1pt; }
+  .cv section { display: block; border: none; padding: 0; }
+  .cv section > h2 { font: bold 10pt Arial, sans-serif; color: #086358; border-bottom: 1pt solid; padding-bottom: 3pt; margin: 9pt 0 5pt; }
+  .cv-content { gap: 6pt; }
+  .entry-heading { display: flex; gap: 5pt; }
+  .entry-heading h3 { font-size: 11pt; letter-spacing: 0; }
+  .entry-heading time { font: 9pt Arial, sans-serif; color: #37474a; }
+  .cv-entry ul { padding-left: 13pt; margin: 3pt 0 0; }
+  .cv-entry li + li { margin-top: 2pt; }
+  .cv-entry h3 a { text-decoration: none; color: #075552; }
+  .skill-groups { grid-template-columns: 1fr 1fr; gap: 5pt 15pt; }
+  .skill-group { border: none; padding: 0; }
+  .skill-group strong { margin: 0; }
 }

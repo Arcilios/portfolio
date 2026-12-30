@@ -13,13 +13,15 @@
       <div>
         <p class="eyebrow">Robotics resume</p>
         <h1>Ruochen Li</h1>
-        <p class="summary">Mechanical Engineering graduate from UC San Diego with a B.S. in Controls and Robotics, continuing at UC San Diego for an M.S. focused on Controls and Mechatronics starting September 2026. Experienced in ROS 2 system integration, feedback control, motion planning, multi-sensor fusion, and embedded systems.</p>
+        <p class="summary">Mechanical engineering M.S. student at UC San Diego working on humanoid robotics, real-time perception and simulation at Triton Droids. My work spans ROS 2 integration, feedback control, motion planning, multi-sensor fusion and embedded systems.</p>
       </div>
       <div class="cv-contact">
         <a href="mailto:liruochenjordan@outlook.com">liruochenjordan@outlook.com</a>
         <a href="tel:+18582415728">+1 858-241-5728</a>
         <a href="https://github.com/Arcilios" target="_blank" rel="noreferrer">github.com/Arcilios</a>
-        <a href="https://linkedin.com/in/ruochen-li" target="_blank" rel="noreferrer">linkedin.com/in/ruochen-li</a>
+        <a href="https://www.linkedin.com/in/ruochen-li-784b70297/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://arcilios.github.io/portfolio/">arcilios.github.io/portfolio</a>
+        <a class="download" href="Ruochen-Li-Resume.pdf" download>Download full résumé (PDF) ↓</a>
       </div>
     </header>
 
@@ -32,6 +34,8 @@
             <time>Sep 2025 — Present</time>
           </div>
           <ul>
+            <li>Separated 12 shared ROS 2 packages from Triton-specific drivers and robot models. Updated build and launch scripts and checked 104 files for platform dependencies with zero violations.</li>
+            <li>Integrated a Booster K1 platform adapter with ROS 2 for motion commands, robot mode feedback and odometry. Added timeouts based on a monotonic clock.</li>
             <li>Contributed to the Humanoid ROS 2 SDK architecture, routing sensor data, joint states, and motor CAN I/O through a ROS 2 topic bus.</li>
             <li>Developed and validated motor-control interfaces around <code>/joint_states</code> and <code>/motor_commands</code> for feedback and command flow.</li>
             <li>Configured MoveIt 2 robot models, joint limits, and controller interfaces for humanoid motion planning and simulation validation.</li>
@@ -58,7 +62,7 @@
         <article class="cv-entry">
           <div class="entry-heading">
             <h3>M.S. Mechanical Engineering · Controls & Mechatronics</h3>
-            <time>Starting Sep 2026</time>
+            <time>Sep 2026 — Expected 2028</time>
           </div>
           <p>University of California San Diego</p>
         </article>
@@ -68,13 +72,39 @@
             <time>Sep 2022 — Jun 2026</time>
           </div>
           <p>University of California San Diego · GPA 3.8 · Dean’s Honors List, multiple quarters</p>
-          <p>Coursework: Linear Control Systems, Embedded Control, Motion Planning, State Estimation, Autonomous Driving, Machine Learning, CAD, FEA, and Feedback Systems Design.</p>
+          <p class="coursework">Coursework: Linear Control Systems, Embedded Control, Motion Planning, State Estimation, Autonomous Driving, Machine Learning, CAD, FEA, and Feedback Systems Design.</p>
         </article>
       </div>
     </section>
 
     <section>
       <h2>Selected projects</h2>
+      <div class="cv-content">
+        <article class="cv-entry">
+          <div class="entry-heading"><h3><a href="https://github.com/triton-droids/robocup-simulations/commit/1cf8f3d558688362b306ed096fe0a174efd25c10">Booster K1 in MuJoCo</a></h3><time>Dec 2026</time></div>
+          <ul>
+            <li>Implemented a simulated K1 SDK backend that runs Booster’s walking policy at 50 Hz with joint PD control at 500 Hz and publishes odometry, IMU and joint feedback.</li>
+            <li>Wrote an end-to-end ROS 2 test that checks over 1 m of simulated walking in 4 seconds, then verifies that an emergency stop commands zero velocity and switches the robot to damping mode.</li>
+          </ul>
+        </article>
+        <article class="cv-entry">
+          <div class="entry-heading"><h3><a href="https://github.com/triton-droids/robocup-simulations/commit/300414460f18969e3b8ed538ce28124a03078ca9">K1 camera synchronization and ball tracking</a></h3><time>Dec 2026</time></div>
+          <ul>
+            <li>Traced a loss of ball tracking to camera timestamps that lagged for over 20 seconds after a system clock adjustment. Added compensation for clock jumps and tests for forward and backward shifts.</li>
+            <li>Integrated millimeter depth images from the K1 stereo camera and configured an INT8 YOLO model for soccer vision.</li>
+          </ul>
+        </article>
+        <article class="cv-entry">
+          <div class="entry-heading"><h3><a href="https://github.com/triton-droids/embedded/commit/fa702a434f6badb230aa741f2511b91e69047965">IMU-based fall detection</a></h3><time>Dec 2026</time></div>
+          <ul>
+            <li>Added total tilt to the existing roll and pitch checks in C++ and Python. On replay of one recorded K1 tilt test, the new rule triggered about 0.85 s earlier. Peak tilt across eight recorded kicks was 21.4° against a 40° threshold.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="archive">
+      <h2>Additional projects</h2>
       <div class="cv-content">
         <article class="cv-entry">
           <div class="entry-heading"><h3>Humanoid Vision & Head Tracking</h3><time>2026 — Present</time></div>
@@ -84,7 +114,7 @@
             <li>Converted image-center error and camera intrinsics into bounded head-servo commands with deadband, speed, acceleration, and stale-target safety limits.</li>
             <li>Integrated the host tracker with ESP32 micro-ROS and PCA9685 servo control through a unified launch path.</li>
           </ul>
-          <a class="inline-project-link" href="https://github.com/triton-droids/embedded/tree/Humanoid_ros2/humanoid_vision" target="_blank" rel="noreferrer">View Humanoid Vision on GitHub ↗</a>
+          <a class="inline-project-link" href="https://github.com/triton-droids/embedded/tree/1e95f430557efe92871facb8d73551fbabe48e8f/humanoid_vision" target="_blank" rel="noreferrer">View Humanoid Vision on GitHub ↗</a>
         </article>
         <article class="cv-entry">
           <div class="entry-heading"><h3>ROS 2 Robotic Sorting System</h3><time>Jan 2026 — Present</time></div>
@@ -130,8 +160,8 @@
       <h2>Capabilities</h2>
       <div class="skill-groups">
         <div class="skill-group"><strong>Robotics software & controls</strong><p>ROS 2, MoveIt 2, motion planning, A*, Dijkstra, Bug algorithms, PID control, state estimation, multi-sensor fusion</p></div>
-        <div class="skill-group"><strong>Embedded & deployment</strong><p>ESP32, Arduino, MCU integration, Docker, Linux, Git, real-time acquisition, calibration, filtering</p></div>
-        <div class="skill-group"><strong>Programming & simulation</strong><p>Python, C++, MATLAB, URDF, RViz, Gazebo, Simulink, dynamic modeling</p></div>
+        <div class="skill-group"><strong>Embedded & deployment</strong><p>CAN, ESP32, Arduino, MCU integration, Docker, Linux, Git, real-time acquisition, calibration, filtering, micro-ROS, OpenCV, YOLO, RGB-D, pytest</p></div>
+        <div class="skill-group"><strong>Programming & simulation</strong><p>Python, C++, MATLAB, MuJoCo, PyTorch, URDF, RViz, Gazebo, Simulink, dynamic modeling</p></div>
         <div class="skill-group"><strong>Mechanical design</strong><p>SolidWorks, Fusion 360, 3D printing, CNC machining, GD&amp;T</p></div>
       </div>
     </section>

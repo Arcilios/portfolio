@@ -1,22 +1,60 @@
 [
   {
+    "title": "Booster K1 in MuJoCo",
+    "recent": true,
+    "year": "2026",
+    "category": "Simulation",
+    "description": "I built a MuJoCo backend for the K1’s ROS 2 adapter. It runs Booster’s walking policy and returns odometry, IMU data and joint states. An end-to-end test checks walking and emergency stopping in simulation.",
+    "tags": ["MuJoCo", "ROS 2", "PyTorch"],
+    "link": "https://github.com/triton-droids/robocup-simulations/commit/1cf8f3d558688362b306ed096fe0a174efd25c10"
+  },
+  {
+    "title": "Keeping the ball in view",
+    "recent": true,
+    "year": "2026",
+    "category": "Robot vision",
+    "description": "After a clock correction, the K1 camera kept sending frames with old timestamps for over 20 seconds. I added a check that compensates for the clock jump while still rejecting delayed frames.",
+    "tags": ["Python", "ROS 2", "Time synchronization"],
+    "link": "https://github.com/triton-droids/robocup-simulations/commit/300414460f18969e3b8ed538ce28124a03078ca9"
+  },
+  {
+    "title": "Detecting diagonal falls",
+    "recent": true,
+    "year": "2026",
+    "category": "Robot safety",
+    "description": "I added a combined tilt check to the K1’s roll and pitch limits. On replay of one recorded lean, the new rule crossed the stop threshold about 0.85 seconds earlier.",
+    "tags": ["C++", "Python", "IMU"],
+    "link": "https://github.com/triton-droids/embedded/commit/fa702a434f6badb230aa741f2511b91e69047965"
+  },
+  {
+    "title": "Shared humanoid software",
+    "year": "2026",
+    "category": "Architecture",
+    "description": "I separated 12 reusable ROS 2 packages from Triton-specific motor drivers, hardware descriptions and configuration. A dependency check scanned 104 files and found no platform boundary violations.",
+    "tags": ["ROS 2", "URDF", "pytest"],
+    "link": "https://github.com/triton-droids/embedded/commit/d36fba78b101b028abfa67e48b8b4b88030ef8d1"
+  },
+  {
     "title": "Humanoid ROS 2 SDK",
+    "featured": true,
     "year": "2025 — Present",
     "category": "Robotics Engineering",
     "description": "A humanoid robotics architecture that routes sensor data, joint states, and motor CAN I/O through ROS 2, with MoveIt 2 models and feedback-control interfaces.",
     "tags": ["ROS 2", "MoveIt 2", "CAN", "C++"],
-    "link": "https://github.com/triton-droids/embedded/tree/Humanoid_ros2"
+    "link": "https://github.com/triton-droids/embedded/tree/1e95f430557efe92871facb8d73551fbabe48e8f"
   },
   {
     "title": "Humanoid Vision & Head Tracking",
+    "featured": true,
     "year": "2026 — Present",
     "category": "Perception & Control",
     "description": "A C++ ROS 2 perception pipeline combining YOLO detection, optional TensorRT acceleration, aligned RealSense depth-to-3D estimation, and visual-servo head tracking through an ESP32 micro-ROS controller.",
     "tags": ["YOLO", "RealSense", "TensorRT", "micro-ROS"],
-    "link": "https://github.com/triton-droids/embedded/tree/Humanoid_ros2/humanoid_vision"
+    "link": "https://github.com/triton-droids/embedded/tree/1e95f430557efe92871facb8d73551fbabe48e8f/humanoid_vision"
   },
   {
     "title": "ROS 2 Robotic Sorting System",
+    "featured": true,
     "year": "2026 — Present",
     "category": "Manipulation",
     "description": "A modular ROS 2 Humble and MoveIt 2 stack connecting object classification to bin-placement decisions, grasp planning, and manipulation execution.",
